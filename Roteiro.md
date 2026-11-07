@@ -1,19 +1,20 @@
 # Roteiro
 
-Situação em 04/11/2026. Entrega em **30/11/2026**. O plano completo está em
+Situação em 07/11/2026. Entrega em **30/11/2026**. O plano completo está em
 [`docs/plano-etapa-final.md`](https://github.com/GabrielWendorff/tcc-pcg-criaturas/blob/master/docs/plano-etapa-final.md), e o que está em aberto em
 [`docs/pendencias.md`](https://github.com/GabrielWendorff/tcc-pcg-criaturas/blob/master/docs/pendencias.md).
 
 | Até | Entrega | Estado |
 |---|---|---|
 | 05/11 | Build para a aula: batalha, vitória e derrota | ✅ pronta |
-| 06/11 | Primeira aula; possível playtest | |
+| 06/11 | Primeira aula; possível playtest | ✅ aula feita |
+| 07/11 | Chegada de ônibus, gold e lojas, fábrica com o Otávio, menu novo | ✅ pronto (pedido depois da aula) |
 | 08/11 | Testes corrigidos; CI com testes e análise estática | |
 | 10/11 | Ajustes do combate; GDD v0.5 | |
 | 11/11 | Build web publicada pelo CI, com log de erros | |
 | 13/11 | Gerador v2 em três braços; vitrine do algoritmo no jogo | |
-| 15/11 | Arte de asas e nadadeiras | |
-| 16/11 | Anselmo, Otávio e duelo final: jogo completo | |
+| ~~15/11~~ | ~~Arte de asas e nadadeiras~~ | ✅ adiantada para 07/11, com escamas |
+| 16/11 | Anselmo, Otávio e duelo final: jogo completo | Otávio ✅; faltam Anselmo e o duelo final |
 | 18/11 | Camada 3 mínima; nota da Seção 3 do artigo | |
 | 19/11 | Playtest com pelo menos 10 pessoas, com teste cego | |
 | 22/11 | Melhorias do playtest, áudio, game feel | |

@@ -7,11 +7,15 @@ um sistema de combate só. Detalhes no [README do módulo](https://github.com/Ga
 
 ```mermaid
 flowchart TD
-    A[Nova partida com seed] --> B[Mirela oferece 3 criaturas da seed]
-    B --> C[Mato alto: batalhar, capturar, pescar, montar a equipe]
+    A[Nova partida com seed] --> A2[Chegada de ônibus: a Mirela vem até o jogador]
+    A2 --> B[Mirela oferece 3 criaturas da seed e o kit]
+    B --> C[Mato alto: batalhar, capturar, pescar, ganhar gold, comprar]
     C --> D[Dulce, guardiã do sítio]
-    D -->|venceu| E[Selo e tela de VITÓRIA]
+    D -->|venceu| D2[Selo da Dulce: a fábrica abre]
+    D2 --> H[Otávio, guardião da fábrica]
+    H -->|venceu| E[Segundo selo e tela de VITÓRIA]
     D -->|equipe inteira caiu| F[Tela de DERROTA]
+    H -->|equipe inteira caiu| F
     C -->|equipe inteira caiu| F
     F --> G[Volta ao último save]
     G --> C
@@ -21,8 +25,8 @@ O jogo salva sozinho ao receber a primeira criatura e antes de cada duelo, para 
 ter para onde voltar. A tela de vitória mostra os dados da seed e a coerência do bestiário contra
 o sorteio independente da mesma seed.
 
-Hoje só a Dulce existe, e vencê-la encerra o jogo. Anselmo, Otávio e o duelo final estão no
-[Roteiro](Roteiro).
+Hoje são dois guardiões, e a vitória pede os dois selos. O Anselmo e o duelo final estão no
+[Roteiro](Roteiro). A chegada, as lojas e a fábrica estão em [Mundo e Conteúdo](Mundo-e-Conteudo).
 
 ## Stats e golpes vêm do corpo
 
@@ -57,6 +61,8 @@ acerto = precisão do golpe × (1 - esquiva do alvo)
 - **Captura:** a fração de vida do adversário entra na fórmula. Enfraquecer melhora a chance, mas zerar
   a vida faz a criatura fugir.
 - **Vida:** persiste entre batalhas. A Mirela cura de graça e as poções funcionam na batalha e na bolsa.
+- **Gold:** derrotar um selvagem paga pela força dele; vencer um guardião paga o prêmio na primeira vez.
+  Capturar não paga.
 - **Sem XP nem níveis:** a força vem de qual criatura se tem. A coleção é a progressão, e ler o
   bestiário é a habilidade principal.
 
@@ -68,6 +74,15 @@ O guardião é autoral: NPC, selo, elementos da região e percentil de força. A
 bestiário da seed, escolhida por percentil. Seed diferente dá guardião diferente, com dificuldade
 parecida.
 
+| Guardião | Onde | Elementos | Equipe | Prêmio |
+|---|---|---|---|---|
+| Dulce | sítio, ao sul da vila | terra, planta | 2, percentil 0,90 | 150 gold |
+| Otávio | dentro da fábrica, no Distrito da Chaminé | elétrico, água | 2, percentil 0,97 | 250 gold |
+
+A fábrica só abre com o selo da Dulce, o que fixa a ordem e a curva de dificuldade. O Otávio é mais
+difícil de propósito. Acrescentar um guardião é uma entrada em
+[`autoral/guardioes/guardioes.json`](https://github.com/GabrielWendorff/tcc-pcg-criaturas/blob/master/autoral/guardioes/guardioes.json) e os nós no diálogo dele.
+
 ## Balanceamento
 
 [`simular_batalha.gd`](https://github.com/GabrielWendorff/tcc-pcg-criaturas/blob/master/tools/simular_batalha.gd) joga batalhas automáticas e falha se um critério não
@@ -76,11 +91,16 @@ for atendido. Medido com 1000 seeds e 5000 batalhas:
 | Critério | Meta | Medido |
 |---|---|---|
 | Turnos no duelo com a Dulce | 3 a 8 | 7,61 |
-| Vitórias de uma equipe mediana de 3 | 55% a 80% | 77,1% |
+| Vitórias de uma equipe mediana de 3 contra a Dulce | 55% a 80% | 77,1% |
+| Turnos no duelo com o Otávio | 3 a 8 | 7,66 |
+| Vitórias de uma equipe mediana de 3 contra o Otávio | 40% a 70% | 67,8% |
 | Criatura invencível | nenhuma | nenhuma (maior taxa: 97,5%) |
 | Mesma seed e ações, mesma batalha | sim | sim |
 
-Só com a primeira criatura, a vitória cai para cerca de 8%: capturar é necessário na prática.
+Só com a primeira criatura, a vitória contra a Dulce cai para cerca de 8%: capturar é necessário na prática.
 
 A equipe do simulador é jogada por uma IA que não cura, não troca e não busca vantagem de elemento.
 O número é um piso de jogabilidade, e não uma previsão de como pessoas jogam: isso depende do playtest.
+
+O gerador v2 muda a distribuição de traços e, com ela, todo este equilíbrio: o simulador roda de
+novo depois dele.

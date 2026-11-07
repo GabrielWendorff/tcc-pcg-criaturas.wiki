@@ -77,8 +77,6 @@ e não às combinações de cor. É o que sustenta escala e coerência sem pagar
 
 ## Limitações conhecidas
 
-- **Só garras têm arte.** Escamas, asas e nadadeiras são sorteadas e medidas, e a ficha marca
-  `(sem arte)` para que a tela não contradiga o dado.
 - **Cobertura não garantida.** Por estimativa a partir das tabelas, 100 criaturas cobrem em média
   50,5 dos 64 pares elemento×animal.
 - **Traços independentes entre si.** Cerca de 13% das criaturas não têm nenhum traço (42% dos

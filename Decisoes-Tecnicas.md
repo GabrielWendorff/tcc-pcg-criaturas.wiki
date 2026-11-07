@@ -24,6 +24,10 @@ As mudanças no modelo de geração têm registro completo em
 | Guardiões e iniciais lidos do bestiário, por percentil de força | seed diferente muda o guardião, com dificuldade parecida | a Camada 1 passa a depender da Camada 2, e isso precisa ser declarado |
 | Vantagem de elemento suave (×1,5 / ×0,75) | a disponibilidade de elementos depende da seed | escolha de elemento pesa menos |
 | Sem XP nem níveis | põe o gerador no centro e evita balancear uma curva de níveis | pode parecer raso; a confirmar em playtest |
+| Gold de selvagem proporcional à força da criatura | a economia também lê a saída do gerador, sem tabela por espécie | a renda varia de seed para seed |
+| O que cada loja vende é autoral; o preço é balanceamento | preço único por item, calibrável num arquivo só | não há promoção nem loja mais cara |
+| Bolsa começa vazia; o kit vem com a primeira criatura | dá motivo às lojas sem deixar a primeira ida ao mato sem captura | um passo a mais no começo |
+| A fábrica só abre com o selo da Dulce | fixa a ordem e a curva de dificuldade entre guardiões | menos liberdade de rota |
 
 ## Engenharia
 
@@ -37,3 +41,8 @@ As mudanças no modelo de geração têm registro completo em
 | `EquipeJogador` não é autoload | uma criatura só resolve contra o bestiário, que vive com a cena | a equipe depende do gerenciador de encontro |
 | Arte gerada por scripts próprios | reprodutível e sem asset de terceiros | teto de qualidade em formas orgânicas |
 | Teclas de desenvolvimento só no editor e na build de debug | a F4 força encontros e distorceria um playtest | duas builds para manter |
+| Chegada de ônibus escrita em código, não um sistema de cutscenes | é a única cena; um interpretador genérico custaria mais que ela | uma segunda cena repetiria parte do código |
+| Ônibus recortado na boca do túnel por `region_rect` | ele anda numa linha fixa da grade, então a posição na tela basta | só serve a movimento em linha reta |
+| Fundo do menu é o mapa do jogo com criaturas de uma seed sorteada | mostra o ponto do trabalho na primeira tela, sem ilustração nova | custo de montar o mapa ao abrir o jogo; há um fundo de reserva |
+| Nome com acento em `nome_exibido`, `config/name` sem acento | `config/name` é a pasta dos saves; mudá-lo esconderia saves antigos | dois nomes para o mesmo jogo |
+| Traço só é desenhado se foi sorteado, em encaixe medido na silhueta | a tela nunca contradiz a ficha | ave sem asa e peixe sem nadadeira existem e aparecem assim |

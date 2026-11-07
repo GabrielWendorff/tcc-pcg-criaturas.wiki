@@ -25,8 +25,10 @@ primários e derivados fica de 33 a 181 vezes acima da de um sorteio independent
 |---|---|
 | Gerador de criaturas e métricas | funcionando; versão 2 planejada |
 | Exploração, encontro, captura e pesca | funcionando |
-| Batalha, vitória e derrota | funcionando, com 1 guardiã; faltam 2 guardiões e o duelo final |
-| Arte de escamas, asas e nadadeiras | ainda não desenhadas |
+| Abertura com a chegada de ônibus e a escolha da primeira criatura | funcionando |
+| Gold e 3 lojas | funcionando |
+| Batalha, vitória e derrota | funcionando, com 2 guardiões (Dulce e Otávio); faltam o Anselmo e o duelo final |
+| Arte de garras, escamas, asas e nadadeiras | desenhada, cada traço no seu encaixe |
 | Ambientação gerada pela seed (Camada 3) | ainda não implementada |
 | Build pública | prevista; só há builds locais |
 
@@ -39,7 +41,8 @@ O detalhe e as datas estão no [Roteiro](Roteiro).
 - [Arquitetura](Arquitetura): as 4 camadas e como o código se organiza
 - [Gerador de Criaturas](Gerador-de-Criaturas): o algoritmo
 - [Métricas de Coerência](Metricas-de-Coerencia): como a hipótese é testada
-- [Batalha e Arco do Jogo](Batalha-e-Arco-do-Jogo): combate, vitória e derrota
+- [Batalha e Arco do Jogo](Batalha-e-Arco-do-Jogo): combate, guardiões, vitória e derrota
+- [Mundo e Conteúdo](Mundo-e-Conteudo): menu, chegada de ônibus, lojas, fábrica e arte
 - [Decisões Técnicas](Decisoes-Tecnicas): o que foi decidido e por quê
 - [Como Executar e Testar](Como-Executar-e-Testar): rodar, testar e exportar
 - [Roteiro](Roteiro): o que falta até a entrega

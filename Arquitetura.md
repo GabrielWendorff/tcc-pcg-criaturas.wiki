@@ -33,7 +33,7 @@ flowchart TB
 | 3. Ambientação | `procedural/ambiance/` | sim, quando existir |
 | 4. Apresentação | `presentation/` | não gera nada; só lê |
 
-`sistemas/` guarda o que vive fora de qualquer cena: `Save`, `Opcoes` e `Bolsa`, os únicos
+`sistemas/` guarda o que vive fora de qualquer cena: `Save`, `Opcoes`, `Bolsa` e `RegistroSessao`, os únicos
 autoloads. A régua para entrar ali é o tempo de vida maior que o da cena.
 
 ## Mapa do código
@@ -43,7 +43,7 @@ autoral/        mapas (vila e fábrica), NPCs, diálogos, tutoriais, guardiões,
 arte/           máscaras indexadas, shader de paleta, cenário, interface
 data/           tabelas do modelo (raiz) e balanceamento de jogo (captura/, pesca/, batalha/, itens/, economia/)
 procedural/
-  creatures/    gerador, tabelas, métricas, paleta
+  creatures/    gerador (v1 e v2), tabelas, métricas, nota por criatura, paleta
   ambiance/     vazio por enquanto
 presentation/
   exploracao/   mundo, jogador, câmera, HUD, pausa
@@ -52,9 +52,9 @@ presentation/
   chegada/      a abertura com o ônibus
   loja/         compra com gold
   pesca/ dialogo/ tutorial/ equipamento/ bolsa/ mapa/ menu/
-sistemas/       save, opções, bolsa
+sistemas/       save, opções, bolsa, log de sessão
 tools/          testes, simulador, geradores de arte e mapa
-docs/           plano, pendências, mudanças estruturais
+docs/           GDD, plano, pendências, mudanças estruturais
 ```
 
 ## Regras que organizam o código
@@ -89,7 +89,7 @@ chegada, por exemplo, não abre a escolha da criatura: emite um sinal, e o mundo
 **Trocar de mapa é carregar sem disco.** Pisar numa porta usa o mesmo caminho de carregar um save, só
 que sem ler o arquivo. Não há um segundo caminho de montagem de cena para manter.
 
-**Save por índice.** O save guarda o índice da criatura e a seed, e não os atributos, que são
+**Save por índice.** O save guarda o índice da criatura, a seed e o modelo do gerador, e não os atributos, que são
 recalculados na carga. É RF03 virando formato de arquivo.
 
 ## Documentação por módulo

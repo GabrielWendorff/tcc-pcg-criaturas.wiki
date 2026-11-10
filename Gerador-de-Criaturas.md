@@ -59,14 +59,16 @@ agressivas e terra, escamas em placas.
 condicionamento aparece na leitura mais imediata da criatura: um monstro de terra tende a ser
 atarracado, e um de ar, esguio, antes de qualquer cor.
 
-## Dois modos
+## Três braços
 
-- **Condicionado:** a proposta do trabalho.
+- **v2 (`CONDICIONADO_V2`):** o modelo das partidas novas (seção abaixo).
+- **v1 (`CONDICIONADO`):** o fluxo descrito acima. Continua reproduzível, conferido por hash.
 - **Independente:** a hipótese nula. Sorteia os derivados das distribuições **marginais**, com as
   mesmas proporções globais, mas sem correlação com os primários.
 
-Os dois partem dos mesmos primários e consomem o RNG na mesma ordem. A comparação é pareada, e a
-única diferença observável é o próprio condicionamento.
+A v1 e o independente partem dos mesmos primários e consomem o RNG na mesma ordem. A comparação
+entre eles é pareada, e a única diferença observável é o próprio condicionamento. A v2 troca os
+primários ao estratificar, e por isso se compara com os outros por distribuição.
 
 ## Da criatura ao pixel
 
@@ -75,23 +77,32 @@ O par (animal, porte) indexa uma de 32 máscaras de pixel art. As máscaras não
 paleta). O mesmo arquivo serve a todas as criaturas, com custo de memória proporcional às silhuetas
 e não às combinações de cor. É o que sustenta escala e coerência sem pagar em desempenho.
 
+## Versão 2
+
+Parâmetros em [`data/modelo_v2.json`](https://github.com/GabrielWendorff/tcc-pcg-criaturas/blob/master/data/modelo_v2.json). Sem busca e sem rejeição: o custo segue
+linear no número de criaturas.
+
+- **Bestiário estratificado.** Cada par elemento×animal entra uma vez, e o restante vem dos priors.
+  A ordem é embaralhada com o RNG da seed.
+- **Traços em cadeia.** O sorteio segue a ordem asas, nadadeiras, garras e escamas, e cada traço
+  conhece os anteriores:
+
+```
+P(traço | animal, elemento, anteriores) =
+    clamp(base + mod + efeitos dos anteriores, 0,02, 0,98)
+```
+
+- **Porte pelo animal.** `P(porte | animal, elemento)` é proporcional a `viés_elemento^1,1 × fator_animal`.
+- **Nota por criatura.** A surpresa `-log2 P(derivados | primários)`, em bits, calculada das tabelas.
+  Acima de 14 bits, o percentil 90 da própria v2, a criatura é atípica. O jogador vê isso apertando
+  E no bestiário.
+
+O save guarda o modelo em que a partida nasceu: um save antigo continua na v1.
+
 ## Limitações conhecidas
 
-- **Cobertura não garantida.** Por estimativa a partir das tabelas, 100 criaturas cobrem em média
-  50,5 dos 64 pares elemento×animal.
-- **Traços independentes entre si.** Cerca de 13% das criaturas não têm nenhum traço (42% dos
-  roedores), e cerca de 2,4% têm asas e nadadeiras juntas.
 - **Paleta e matiz não se conhecem.** Ambos dependem só do elemento, e cerca de 6,6% das criaturas
   têm cores que destoam, como paleta fria com matiz vermelho. O critério de "destoar" é uma
-  definição nossa.
-
-## Versão 2 (planejada)
-
-Novo modo, mantendo a versão atual reproduzível para comparar três braços: independente, v1 e v2.
-
-- Bestiário estratificado, garantindo os 64 pares elemento×animal
-- Dependência entre traços, por sorteio em cadeia
-- `P(porte | animal, elemento)`
-- Nota de coerência por criatura, pela surpresa `-log P(derivados | primários)`
-
-Sem busca e sem rejeição, o que preserva o argumento de custo frente a Togelius et al. (2011).
+  definição nossa. A correção ficou fora do escopo da v2.
+- **Mais condicionamento custa variedade.** Em n=5000, a v2 mede 2,3% menos criaturas distintas que a
+  v1 ([Métricas de Coerência](Metricas-de-Coerencia)).

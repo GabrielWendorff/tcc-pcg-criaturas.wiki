@@ -1,7 +1,8 @@
 # Métricas de Coerência
 
 RF08, implementado em [`metricas_coerencia.gd`](https://github.com/GabrielWendorff/tcc-pcg-criaturas/blob/master/procedural/creatures/metricas_coerencia.gd). São três
-famílias de medida, com propósitos diferentes. Números medidos em 04/11/2026 com a seed 123456789.
+famílias de medida, com propósitos diferentes, mais a nota por criatura. As seções abaixo descrevem a v1,
+medida em 04/11/2026 com a seed 123456789. A comparação com a v2 está em [Três braços](#três-braços).
 
 ## Informação mútua: o teste da hipótese
 
@@ -51,6 +52,41 @@ Unicidade **não** mede qualidade: descorrelacionar aumenta a dispersão, e o so
 produz mais criaturas distintas. É a coerência que separa variedade de ruído, que é o ponto do
 trabalho frente a No Man's Sky.
 
+## Nota por criatura
+
+[`nota_coerencia.gd`](https://github.com/GabrielWendorff/tcc-pcg-criaturas/blob/master/procedural/creatures/nota_coerencia.gd) calcula a surpresa `-log2 P(derivados | primários)`, em bits.
+As outras medidas descrevem o bestiário inteiro; esta responde por uma criatura. É calculada das
+tabelas e não consome RNG. Pela régua da v2, com n=5000, são atípicas 10,2% das criaturas da v2,
+10,8% da v1 e 81,8% do sorteio independente.
+
+## Três braços
+
+Medido em 09/11/2026 com [`comparar_bracos.gd`](https://github.com/GabrielWendorff/tcc-pcg-criaturas/blob/master/tools/comparar_bracos.gd). Informação mútua com n=5000,
+média de 10 seeds.
+
+| Medida | Independente | v1 | v2 |
+|---|---|---|---|
+| I(elemento; porte) | 0,003 | 0,115 | 0,126 |
+| I(animal; porte) | 0,003 | 0,003 | 0,029 |
+| I(elemento; paleta) | 0,004 | 0,569 | 0,570 |
+| I(elemento; matiz) | 0,009 | 1,304 | 1,310 |
+| I(elemento; cor) | 0,050 | 1,599 | 1,600 |
+| I(animal; perfil morfológico) | 0,016 | 1,187 | **1,169** |
+| I(animal; garras) | 0,001 | 0,234 | 0,292 |
+| I(animal; escamas) | 0,001 | 0,414 | **0,404** |
+| Sem nenhum traço | 19,7% | 12,6% | 7,0% |
+| Asas e nadadeiras juntas | 5,8% | 2,6% | 1,3% |
+| Pares cobertos em n=100, média | 50,6 | 50,6 | 64 em toda seed |
+| Distintas em n=100, média de 100 seeds | | 84,9 | 87,5 |
+| Distintas em n=5000, média de 3 seeds | | 1214 | **1186** |
+
+**Três medidas caíram contra a v1**, em negrito, e o critério fixado antes de escrever a v2 era "sem
+queda". As folgas do script (0,02 bit e 3%) foram definidas depois de ver esses números. A justificativa:
+o valor exato das tabelas empata no perfil morfológico (1,1510 e 1,1513), e uma simulação externa com outro
+RNG também empata no perfil e nas distintas. No Godot, a v1 mede cerca de 0,02 bit a mais do que o viés
+do estimador explica; a causa não foi investigada a fundo. O registro completo está em
+[`mudancas-estruturais.md`](https://github.com/GabrielWendorff/tcc-pcg-criaturas/blob/master/docs/mudancas-estruturais.md).
+
 ## Limite destas medidas
 
 Todas medem o bestiário **contra as próprias tabelas**, que são escritas pelo autor: mostram que o
@@ -62,6 +98,8 @@ elemento pelo sprite, comparando os três braços do gerador.
 
 ```bash
 godot --headless --path . -s res://tools/test_gerador.gd
+godot --headless --path . -s res://tools/test_gerador_v2.gd
+godot --headless --path . -s res://tools/comparar_bracos.gd -- --unicidade   # leva minutos
 godot --headless -s res://tools/exportar_bestiario.gd -- --n 5000 --out /tmp/b.json
 python3 tools/analise.py /tmp/b.json --csv out/ --graficos out/
 ```

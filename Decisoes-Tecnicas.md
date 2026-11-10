@@ -13,6 +13,10 @@ As mudanças no modelo de geração têm registro completo em
 | Informação mútua como prova, moda só como descrição | a moda tem teto imposto pelas tabelas e premia tabelas concentradas | exige n ≥ 5000 para estimar bem |
 | Porte como primeiro derivado | põe o condicionamento na silhueta, a leitura mais imediata | viés suave: é a dimensão mais fraca |
 | Cor derivada de (matiz, paleta), e não de uma tabela por elemento | uma cor fixa por elemento inflaria a métrica sem vir do modelo | cores menos previsíveis |
+| v2 como terceiro braço, e não correção da v1 | mantém a v1 e o baseline reproduzíveis, para comparar os três | dois caminhos de geração para manter |
+| Bestiário estratificado, sem rejeição | garante os 64 pares com custo linear | a comparação com a v1 deixa de ser pareada |
+| Traços em cadeia, em ordem fixa | dependência entre traços sem busca | a ordem é uma escolha de autoria; condicionar mais reduz variedade |
+| Nota por criatura como surpresa em bits | responde por uma criatura e pode ser mostrada ao jogador | mede a criatura com a tabela que a gerou; depende do teste cego |
 | Sem veto anatômico na tela | o lugar de suprimir um apêndice é a tabela, que é medida; esconder criaria ficha em contradição com o quadro | um peixe com garras às vezes existe |
 
 ## Mecânica sobre o modelo
@@ -27,6 +31,7 @@ As mudanças no modelo de geração têm registro completo em
 | Gold de selvagem proporcional à força da criatura | a economia também lê a saída do gerador, sem tabela por espécie | a renda varia de seed para seed |
 | O que cada loja vende é autoral; o preço é balanceamento | preço único por item, calibrável num arquivo só | não há promoção nem loja mais cara |
 | Bolsa começa vazia; o kit vem com a primeira criatura | dá motivo às lojas sem deixar a primeira ida ao mato sem captura | um passo a mais no começo |
+| A Mirela faz o duelo final | quem abre a história a fecha, na praça | a NPC que cura também é a última adversária |
 | A fábrica só abre com o selo da Dulce | fixa a ordem e a curva de dificuldade entre guardiões | menos liberdade de rota |
 
 ## Engenharia
@@ -41,6 +46,8 @@ As mudanças no modelo de geração têm registro completo em
 | `EquipeJogador` não é autoload | uma criatura só resolve contra o bestiário, que vive com a cena | a equipe depende do gerenciador de encontro |
 | Arte gerada por scripts próprios | reprodutível e sem asset de terceiros | teto de qualidade em formas orgânicas |
 | Teclas de desenvolvimento só no editor e na build de debug | a F4 força encontros e distorceria um playtest | duas builds para manter |
+| Save grava o modelo do gerador; ausente lê como v1 | partida antiga não acorda com outras criaturas | a v1 precisa continuar no jogo |
+| Log de sessão local, sem telemetria | atende o monitoramento sem enviar dado de quem joga | o participante precisa entregar o arquivo |
 | Chegada de ônibus escrita em código, não um sistema de cutscenes | é a única cena; um interpretador genérico custaria mais que ela | uma segunda cena repetiria parte do código |
 | Ônibus recortado na boca do túnel por `region_rect` | ele anda numa linha fixa da grade, então a posição na tela basta | só serve a movimento em linha reta |
 | Fundo do menu é o mapa do jogo com criaturas de uma seed sorteada | mostra o ponto do trabalho na primeira tela, sem ilustração nova | custo de montar o mapa ao abrir o jogo; há um fundo de reserva |

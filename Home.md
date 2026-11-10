@@ -15,19 +15,22 @@ atributos. Trabalhos acadêmicos alcançam coerência e qualidade, mas sem desem
 real. Este projeto busca os três ao mesmo tempo com um mecanismo leve: tabelas de
 probabilidade condicionada, sem busca evolutiva.
 
-Na seed de teste, 100 criaturas são geradas em menos de 2 ms, e a informação mútua entre
-primários e derivados fica de 33 a 181 vezes acima da de um sorteio independente
+Cem criaturas são geradas em cerca de 2 ms, todos os 64 pares elemento×animal aparecem em toda seed, e a
+informação mútua entre primários e derivados fica de 32 a 146 vezes acima da de um sorteio independente
 ([Métricas de Coerência](Metricas-de-Coerencia)).
 
 ## Estado do projeto
 
 | Parte | Estado |
 |---|---|
-| Gerador de criaturas e métricas | funcionando; versão 2 planejada |
+| Gerador de criaturas e métricas | versão 2 em uso, com a v1 reproduzível para comparação |
 | Exploração, encontro, captura e pesca | funcionando |
 | Abertura com a chegada de ônibus e a escolha da primeira criatura | funcionando |
 | Gold e 3 lojas | funcionando |
-| Batalha, vitória e derrota | funcionando, com 2 guardiões (Dulce e Otávio); faltam o Anselmo e o duelo final |
+| Batalha, vitória e derrota | jogo completo: Dulce, Anselmo, Otávio e o duelo final com a Mirela |
+| Vitrine do algoritmo no bestiário | funcionando (tecla E) |
+| Testes, CI e log de sessão | suíte passando; GitHub Actions configurado; log local |
+| GDD | v0.5 em [`docs/GDD.md`](https://github.com/GabrielWendorff/tcc-pcg-criaturas/blob/master/docs/GDD.md) |
 | Arte de garras, escamas, asas e nadadeiras | desenhada, cada traço no seu encaixe |
 | Ambientação gerada pela seed (Camada 3) | ainda não implementada |
 | Build pública | prevista; só há builds locais |
@@ -44,5 +47,5 @@ O detalhe e as datas estão no [Roteiro](Roteiro).
 - [Batalha e Arco do Jogo](Batalha-e-Arco-do-Jogo): combate, guardiões, vitória e derrota
 - [Mundo e Conteúdo](Mundo-e-Conteudo): menu, chegada de ônibus, lojas, fábrica e arte
 - [Decisões Técnicas](Decisoes-Tecnicas): o que foi decidido e por quê
-- [Como Executar e Testar](Como-Executar-e-Testar): rodar, testar e exportar
+- [Como Executar e Testar](Como-Executar-e-Testar): rodar, testar, exportar e log
 - [Roteiro](Roteiro): o que falta até a entrega

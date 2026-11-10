@@ -19,7 +19,7 @@ carrega e os `class_name` não resolvem.
 | Tecla | Ação |
 |---|---|
 | Setas ou WASD | andar e navegar nos menus |
-| E | falar e confirmar |
+| E | falar e confirmar; no bestiário, ver o sorteio da criatura |
 | Q | roda de itens |
 | F | usar o item na mão; com a vara, de frente para a água: pescar |
 | B | bolsa |
@@ -35,44 +35,40 @@ encontro e **F4** força um encontro.
 
 ## Testes
 
-Há dois modos, porque no Godot 4.7 scripts rodados com `-s` não enxergam autoloads:
-
 ```bash
-# regra pura
-godot --headless --path . -s res://tools/test_batalha.gd
-godot --headless --path . -s res://tools/test_gerador.gd
-godot --headless --path . -s res://tools/test_dialogo.gd
-godot --headless --path . -s res://tools/test_equipamento.gd
-godot --headless --path . -s res://tools/test_mundo.gd
-godot --headless --path . -s res://tools/test_pesca.gd
-godot --headless --path . -s res://tools/test_tutorial.gd
-godot --headless --path . -s res://tools/test_economia.gd       # preços, lojas e kit coerentes
-godot --headless --path . -s res://tools/test_arte_criaturas.gd # encaixes e recorte dos traços
-
-# com cena e autoloads
-godot --headless --path . res://tools/test_encontro.tscn
-godot --headless --path . res://tools/test_pesca_integracao.tscn
-godot --headless --path . res://tools/test_chegada.tscn        # a chegada de ônibus e o pulo
-godot --headless --path . res://tools/test_arco.tscn           # o jogo de ponta a ponta
-
-# critérios de balanceamento
-godot --headless --path . -s res://tools/simular_batalha.gd -- --seeds 200
+GODOT=godot tools/rodar_testes.sh       # a suíte inteira; falha se um teste abortar
+python3 tools/validate_tables.py        # as tabelas, fora da engine
+godot --headless --path . -s res://tools/simular_batalha.gd -- --seeds 200   # balanceamento
+godot --headless --path . -s res://tools/comparar_bracos.gd                  # critérios do gerador v2
 ```
 
-**Problemas conhecidos:** `test_interacao` aborta sob `-s`, `test_bolsa` não compila e `test_save` falha
-em "autoload registrado", também efeito do `-s`. A correção está no [Roteiro](Roteiro).
+No Godot 4.7, scripts rodados com `-s` não enxergam autoloads. Por isso os testes que tocam `Save`,
+`Bolsa`, `Opcoes` ou `RegistroSessao` rodam como cena, e o script acima já chama cada um do jeito certo:
+
+```bash
+godot --headless --path . res://tools/test_arco.tscn          # o jogo de ponta a ponta
+godot --headless --path . -s res://tools/test_gerador_v2.gd   # regra pura
+```
+
+O [CI](https://github.com/GabrielWendorff/tcc-pcg-criaturas/blob/master/.github/workflows/ci.yml) roda tudo isso, o `gdlint` e as builds Linux, Windows e Web.
+
+## Log de sessão
+
+Cada sessão grava um arquivo JSONL em `user://logs/`, com seed, encontros, desfecho e erros de script
+com a linha. Nada sai da máquina do jogador. No Linux, a pasta fica em
+`~/.local/share/godot/app_userdata/RPG PCG - Coerencia Semantica/logs/`.
 
 ## Exportar
 
-Precisa dos modelos de exportação do Godot 4.7 e de um `export_presets.cfg`, que hoje fica fora do
-repositório. Esse arquivo também é o que deixa de fora as imagens de referência locais
-(`autoral/_*`): quem montar o CI precisa repetir esse filtro.
+Precisa dos modelos de exportação do Godot 4.7. O `export_presets.cfg` está no repositório, e o filtro dele
+deixa de fora as imagens de referência locais (`autoral/_*`).
 
 ```bash
 godot --headless --path . --export-release "Linux" exports/linux/rpg-pcg.x86_64
 godot --headless --path . --export-release "Windows" exports/windows/rpg-pcg.exe
 godot --headless --path . --export-debug "Linux" exports/debug/linux/rpg-pcg-debug.x86_64
 godot --headless --path . --export-debug "Windows" exports/debug/windows/rpg-pcg-debug.exe
+godot --headless --path . --export-release "Web" exports/web/index.html
 ```
 
 | Build | F2, F3, F4 | Uso |

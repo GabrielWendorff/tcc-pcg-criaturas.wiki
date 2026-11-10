@@ -57,7 +57,9 @@ A partida começa com **150 gold** e só ferramentas na bolsa. O primeiro estoqu
 |---|---|
 | derrotar um selvagem | `6 + 0,08 × força` da criatura |
 | vencer a Dulce, na primeira vez | 150 |
+| vencer o Anselmo, na primeira vez | 200 |
 | vencer o Otávio, na primeira vez | 250 |
+| vencer a Mirela, na primeira vez | 400 |
 
 Capturar não paga. O pagamento por selvagem lê a força que a ficha de combate deriva do corpo: uma
 criatura mais forte que o gerador produziu vale mais. Quem vende o quê é autoral
@@ -70,15 +72,16 @@ em toda loja que venda o item. Detalhes no [README das lojas](https://github.com
   tocar no disco, e salvar lá dentro recarrega lá dentro.
 - A fábrica, no Distrito da Chaminé, só abre com o selo da Dulce. Isso garante a ordem dos guardiões
   e a curva de dificuldade.
-- Lá dentro há chão molhado, poças e máquinas, e o Otávio espera no meio. É o segundo guardião, com
-  equipe elétrica e aquática no topo da força da seed (percentil 0,97).
-- A vitória passa a exigir os dois selos. Os números do duelo estão em
-  [Batalha e Arco do Jogo](Batalha-e-Arco-do-Jogo).
+- Lá dentro há chão molhado, poças e máquinas, e o Otávio espera no meio, com equipe elétrica e
+  aquática no topo da força da seed (percentil 0,985).
+- Os outros duelos e os números de cada um estão em [Batalha e Arco do Jogo](Batalha-e-Arco-do-Jogo).
 
 ## Bestiário e HUD
 
 - **N**, ou a pausa, abre o bestiário da seed, com marca nas criaturas capturadas. Assim um
   playtester vê o que a seed gerou sem precisar da build de debug.
+- **E**, no bestiário, troca a ficha pela vitrine do algoritmo: seed, primários, a chance que o modelo
+  dava a cada derivado e a nota da criatura, coerente ou atípica.
 - O objetivo atual fica num card no canto superior direito, que pisca quando muda.
 - Os controles aparecem por alguns segundos e somem. Tela cheia fica nas opções e no **F11**.
 
@@ -100,7 +103,7 @@ O modelo generativo não mudou. Detalhes no [README da arte](https://github.com/
 
 ## No trade-off
 
-Nenhuma destas partes toca no gerador, então escala, coerência e as métricas de RF08 ficam como
+Exceto pela vitrine, que só lê as tabelas, nenhuma destas partes conhece o gerador por dentro. Por isso escala, coerência e as métricas de RF08 ficam como
 estavam, e o custo de tempo real é o de desenhar. A arte é a exceção que **reforça** a coerência:
-agora o que o gerador sorteia é o que se vê. Nenhuma destas mudanças pede atualização da Seção 3 do
-artigo. Só as figuras de criaturas precisam ser refeitas com a arte nova.
+agora o que o gerador sorteia é o que se vê. Estas partes não pedem atualização da Seção 3 do
+artigo. Quem pede é o gerador v2, além das figuras de criaturas, que precisam ser refeitas com a arte nova.

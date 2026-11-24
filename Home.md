@@ -24,16 +24,18 @@ informação mútua entre primários e derivados fica de 32 a 146 vezes acima da
 | Parte | Estado |
 |---|---|
 | Gerador de criaturas e métricas | versão 2 em uso, com a v1 reproduzível para comparação |
-| Exploração, encontro, captura e pesca | funcionando |
+| Exploração, encontro, captura e pesca | funcionando; pesca tranquila desde 24/11 |
 | Abertura com a chegada de ônibus e a escolha da primeira criatura | funcionando |
 | Gold e 3 lojas | funcionando |
 | Batalha, vitória e derrota | jogo completo: Dulce, Anselmo, Otávio e o duelo final com a Mirela |
 | Vitrine do algoritmo no bestiário | funcionando (tecla E) |
-| Testes, CI e log de sessão | suíte passando; GitHub Actions configurado; log local |
-| GDD | v0.5 em [`docs/GDD.md`](https://github.com/GabrielWendorff/tcc-pcg-criaturas/blob/master/docs/GDD.md) |
+| Raridade, nova espécie, marcos e outra seed | funcionando ([Coleção e Raridade](Colecao-e-Raridade)) |
+| Testes, CI e log de sessão | 22 testes passando; GitHub Actions com testes, `gdlint`, builds e publicação; log local |
+| GDD | v1.0 em [`docs/GDD.md`](https://github.com/GabrielWendorff/tcc-pcg-criaturas/blob/master/docs/GDD.md) |
 | Arte de garras, escamas, asas e nadadeiras | desenhada, cada traço no seu encaixe |
-| Ambientação gerada pela seed (Camada 3) | ainda não implementada |
-| Build pública | prevista; só há builds locais |
+| Ambientação gerada pela seed (Camada 3) | funcionando, condicionada ao bestiário da seed |
+| Áudio | música e efeitos sintetizados por script próprio |
+| Build pública | **[jogar no itch.io](https://vvendorff.itch.io/tcc-coerncia-semntica)**: navegador (com joystick no celular), Windows e Linux |
 
 O detalhe e as datas estão no [Roteiro](Roteiro).
 
@@ -45,7 +47,8 @@ O detalhe e as datas estão no [Roteiro](Roteiro).
 - [Gerador de Criaturas](Gerador-de-Criaturas): o algoritmo
 - [Métricas de Coerência](Metricas-de-Coerencia): como a hipótese é testada
 - [Batalha e Arco do Jogo](Batalha-e-Arco-do-Jogo): combate, guardiões, vitória e derrota
-- [Mundo e Conteúdo](Mundo-e-Conteudo): menu, chegada de ônibus, lojas, fábrica e arte
+- [Mundo e Conteúdo](Mundo-e-Conteudo): menu, chegada de ônibus, lojas, fábrica, pesca e arte
+- [Coleção e Raridade](Colecao-e-Raridade): o "shiny" tirado da probabilidade condicionada
 - [Decisões Técnicas](Decisoes-Tecnicas): o que foi decidido e por quê
 - [Como Executar e Testar](Como-Executar-e-Testar): rodar, testar, exportar e log
 - [Roteiro](Roteiro): o que falta até a entrega

@@ -1,6 +1,9 @@
 # Como Executar e Testar
 
-Requer **Godot 4.7**. Os exemplos usam `godot` como nome do executável.
+**Só jogar:** [vvendorff.itch.io/tcc-coerncia-semntica](https://vvendorff.itch.io/tcc-coerncia-semntica), no
+navegador (inclusive no celular) ou baixando para Windows e Linux.
+
+Para rodar do código, é preciso o **Godot 4.7**. Os exemplos usam `godot` como nome do executável.
 
 ## Rodar
 
@@ -50,7 +53,8 @@ godot --headless --path . res://tools/test_arco.tscn          # o jogo de ponta 
 godot --headless --path . -s res://tools/test_gerador_v2.gd   # regra pura
 ```
 
-O [CI](https://github.com/GabrielWendorff/tcc-pcg-criaturas/blob/master/.github/workflows/ci.yml) roda tudo isso, o `gdlint` e as builds Linux, Windows e Web.
+O [CI](https://github.com/GabrielWendorff/tcc-pcg-criaturas/blob/master/.github/workflows/ci.yml) roda tudo isso, o `gdlint` e as builds Linux, Windows e Web. A cada merge na `master`, o job
+`publicar-itch` envia as três builds ao itch.io com o butler (segredo `BUTLER_API_KEY`, variável `ITCH_ALVO`).
 
 ## Log de sessão
 

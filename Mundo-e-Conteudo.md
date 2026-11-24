@@ -84,6 +84,24 @@ em toda loja que venda o item. Detalhes no [README das lojas](https://github.com
   dava a cada derivado e a nota da criatura, coerente ou atípica.
 - O objetivo atual fica num card no canto superior direito, que pisca quando muda.
 - Os controles aparecem por alguns segundos e somem. Tela cheia fica nas opções e no **F11**.
+- O cabeçalho do bestiário conta registradas, raras e lendárias ([Coleção e Raridade](Colecao-e-Raridade)).
+
+## Pesca tranquila
+
+Desde 24/11 a linha não volta sozinha: com o mouse (ou a seta) toda à direita ela fica parada, e a
+isca espera o peixe. Recolher é uma decisão do jogador. A fisgada pede a mesma altura e a mesma
+velocidade da sombra; as folgas valem 1,4×, a fisgada certa leva cerca de 2 s e o peixe só foge depois
+de 8,3 s errando tudo. As folgas relativas entre criaturas (nadadeiras mais escorregadias, escamas mais
+folgadas) continuam as de `data/pesca/perfil.json`. O minigame aceita mouse, setas, WASD, controle e
+o joystick da tela.
+
+## Celular
+
+No navegador do celular aparecem um joystick e botões na tela (OK, VOLTAR, USAR, ITENS, MENU, BOLSA,
+MAPA, BESTIÁRIO e PULAR). Cada toque vira um botão de controle virtual, e o mapa de entradas do projeto
+liga botão e ação, então todas as telas respondem sem código próprio. Os controles aparecem com tela de
+toque ou no primeiro toque e somem quando uma tecla é apertada. Quando o navegador descarta o WebGL da
+aba em segundo plano, a página recarrega sozinha em vez de ficar preta.
 
 ## Arte das criaturas
 

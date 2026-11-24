@@ -12,17 +12,18 @@ flowchart TB
     subgraph C2["Camada 2: Gerador de Criaturas"]
         A2[Tabelas condicionadas] --> A3[Bestiário de ~100 criaturas]
     end
-    subgraph C3["Camada 3: Ambientação (não implementada)"]
-        A4[Vegetação, construções menores, pontos de interesse]
+    subgraph C3["Camada 3: Ambientação"]
+        A4[Vegetação, bolsas perdidas, pontos de interesse]
     end
     subgraph C4["Camada 4: Apresentação"]
         A5[Menu, exploração, encontro, batalha, pesca, lojas, diálogo]
     end
     S --> A2
-    S -.-> A4
+    S --> A4
     A1 --> A5
     A3 --> A5
-    A4 -.-> A5
+    A4 --> A5
+    A3 -->|bestiário condiciona| A4
     A3 -->|equipes de guardião e iniciais| A1
 ```
 
@@ -30,11 +31,79 @@ flowchart TB
 |---|---|---|
 | 1. Núcleo Autoral | `autoral/` | não; a exceção declarada é a equipe do guardião, lida do bestiário |
 | 2. Gerador de Criaturas | `procedural/creatures/`, `data/` | sim |
-| 3. Ambientação | `procedural/ambiance/` | sim, quando existir |
+| 3. Ambientação | `procedural/ambiance/` | sim, condicionada ao bestiário |
 | 4. Apresentação | `presentation/` | não gera nada; só lê |
 
-`sistemas/` guarda o que vive fora de qualquer cena: `Save`, `Opcoes`, `Bolsa` e `RegistroSessao`, os únicos
-autoloads. A régua para entrar ali é o tempo de vida maior que o da cena.
+`sistemas/` guarda o que vive fora de qualquer cena: `Save`, `Opcoes`, `Bolsa`, `RegistroSessao`, `Audio` e
+`ControlesToque`, os únicos autoloads. A régua para entrar ali é o tempo de vida maior que o da cena.
+
+## Diagrama C4
+
+### Nível 1: contexto
+
+```mermaid
+flowchart TB
+    J(["Jogador<br/>joga no navegador, no celular ou no PC"])
+    A(["Autor<br/>escreve código, tabelas e conteúdo"])
+    subgraph S["Sistema: RPG PCG - Coerência Semântica"]
+        JG["Jogo Godot<br/>gera o bestiário pela seed e roda a partida"]
+    end
+    GH["GitHub<br/>código, Wiki e GitHub Actions"]
+    IT["itch.io<br/>hospeda as builds públicas"]
+    J -->|joga| IT
+    IT -->|serve a build Web| JG
+    A -->|push e PR| GH
+    GH -->|CI: testes, gdlint, builds; butler publica| IT
+```
+
+### Nível 2: containers
+
+```mermaid
+flowchart TB
+    subgraph B["Navegador ou PC do jogador"]
+        P["Página do itch.io<br/>HTML + script de recarga do WebGL"]
+        E["Motor Godot 4.7<br/>WebAssembly ou binário nativo"]
+        PCK["Pacote do jogo (.pck)<br/>GDScript, JSON de tabelas, arte gerada"]
+        U[("user://<br/>saves em 3 slots, opções, log JSONL<br/>IndexedDB no navegador")]
+        P --> E
+        E --> PCK
+        E <--> U
+    end
+    subgraph CI["GitHub Actions"]
+        T["testes: 22 suítes headless"]
+        L["analise-estatica: gdlint"]
+        BD["builds: Linux, Windows, Web"]
+        PB["publicar-itch: butler push"]
+        T --> BD --> PB
+    end
+    PB -->|html5, windows, linux| P
+```
+
+### Nível 3: componentes do jogo
+
+```mermaid
+flowchart LR
+    subgraph Autoloads["sistemas/ (autoloads)"]
+        SV[Save] --- OP[Opcoes] --- BO[Bolsa] --- RS[RegistroSessao] --- AU[Audio] --- CT[ControlesToque]
+    end
+    subgraph Gerador["procedural/creatures/"]
+        TP[TabelasProbabilidade] --> GC[GeradorCriaturas] --> CR[Criatura]
+        CR --> NC[NotaCoerencia]
+    end
+    subgraph Jogo["presentation/"]
+        MU[Mundo] --> GE[GerenciadorEncontro]
+        MU --> PE[GerenciadorPesca]
+        GE --> MB[MotorBatalha]
+        GE --> RA[RaridadeSorteio]
+        MU --> TB[Telas: bestiário, bolsa, loja, pausa]
+    end
+    GC --> GE
+    NC --> RA
+    CT -.->|botões de controle virtuais| Jogo
+    SV <--> MU
+```
+
+O nível 4 (código) é o próprio repositório: cada módulo tem um README, listados abaixo.
 
 ## Mapa do código
 
@@ -44,7 +113,7 @@ arte/           máscaras indexadas, shader de paleta, cenário, interface
 data/           tabelas do modelo (raiz) e balanceamento de jogo (captura/, pesca/, batalha/, itens/, economia/)
 procedural/
   creatures/    gerador (v1 e v2), tabelas, métricas, nota por criatura, paleta
-  ambiance/     vazio por enquanto
+  ambiance/     Camada 3: vegetação e bolsas perdidas pela seed
 presentation/
   exploracao/   mundo, jogador, câmera, HUD, pausa
   encontro/     roteiro, captura, tela de batalha
@@ -52,7 +121,7 @@ presentation/
   chegada/      a abertura com o ônibus
   loja/         compra com gold
   pesca/ dialogo/ tutorial/ equipamento/ bolsa/ mapa/ menu/
-sistemas/       save, opções, bolsa, log de sessão
+sistemas/       save, opções, bolsa, log de sessão, áudio, controles de toque
 tools/          testes, simulador, geradores de arte e mapa
 docs/           GDD, plano, pendências, mudanças estruturais
 ```
